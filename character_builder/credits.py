@@ -17,6 +17,7 @@ You may use it for anything, also for money, if you
 
 Credits to give:
   "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International"
+      https://creativecommons.org/licenses/by/4.0/
       https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
   "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
       https://github.com/Z-Anatomy/Models-of-human-anatomy

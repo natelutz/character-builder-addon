@@ -23,6 +23,14 @@ def library(who):
     return _libraries[who]
 
 
+def complete(who):
+    """Raises FileNotFoundError if one of the three files of this person's body is gone, so that nothing is built halfway."""
+    for kind in ("lib", "layers", "relief"):
+        path = os.path.join(DATA, "%s_%s.npz" % (kind, who))
+        if not os.path.exists(path):
+            raise FileNotFoundError("A file of the add-on is missing, so install it again. Looked for " + path)
+
+
 def parts(rig):
     """{part: object}; "skin" is the body, the others are eyes, teeth, tongue, brows and lashes."""
     return {o[PART]: o for o in rig.children if PART in o}

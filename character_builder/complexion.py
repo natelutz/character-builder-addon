@@ -181,5 +181,5 @@ def keep(rig):
     """Before the scene is saved or given away: a drawn image is only saved when it is packed."""
     skin = character.parts(rig).get("skin")
     node = skin.active_material.node_tree.nodes.get(NODE) if skin and skin.active_material and skin.active_material.node_tree else None
-    if node and node.image and (node.image.is_dirty or not node.image.packed_file):
+    if node and node.image and not node.image.library and (node.image.is_dirty or not node.image.packed_file):
         node.image.pack()

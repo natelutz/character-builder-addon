@@ -12,7 +12,8 @@ LOOK = {"skin": (0.60, 0.38, 0.29, 1.0), "muscle": (0.45, 0.10, 0.08, 1.0), "bon
 _stored = {}
 MIRROR = np.array([-1.0, 1, 1])
 ANSWER = ("fix_knee", "fix_hip")                                 # at the elbow and the shoulder the layers fit better without
-UNDER, REACH = 0.0012, 0.012                                    # metres: how far under the skin a point is put that came out, and how far out it is looked for
+UNDER, NEAR, REACH = 0.0012, 0.012, 0.03                        # metres: how far under the skin a point is put that came out; up to where the nearest skin tells that it did; how far out it is looked for
+WAYS = [Vector(v).normalized() for v in ((1, 0.13, 0.21), (-1, 0.17, 0.11), (0.1, 1, 0.23), (0.2, -1, 0.13), (0.11, 0.07, 1))]
 
 
 def stored(who):
@@ -41,14 +42,27 @@ def points(rig, name, b, face):
 
 def _inside(rig, P, skin, body):
     """The stored layers lie under the skin at all usual settings. Where dials at their ends take the skin in further, they are drawn in with it.
-    Not on the head: there the mouth's inside is skin too, and the teeth stand out of it."""
+    Not on the head: there the mouth's inside is skin too, and the teeth stand out of it.
+    In a crease, as at the groin, the nearest skin can be the other side's, and a point deep inside looks as if it were out. So farther off the skin is counted through."""
     tree = BVHTree.FromPolygons(skin.tolist(), [p.vertices[:] for p in character.parts(rig)["skin"].data.polygons])
     for i in np.flatnonzero(body):
         p = Vector(P[i])
         at, normal, _, far = tree.find_nearest(p)
-        if far < REACH and (at - p).dot(normal) < UNDER / 2:
+        if far < REACH and (at - p).dot(normal) < UNDER / 2 and (far < NEAR or not _within(tree, p)):
             P[i] = at - UNDER * normal
     return P
+
+
+def _within(tree, p):
+    """Whether a point is inside the skin: seen from there, most ways out go through it an odd number of times."""
+    odd = 0
+    for way in WAYS:
+        at, times = tree.ray_cast(p, way)[0], 0
+        while at is not None and times < 60:
+            times += 1
+            at = tree.ray_cast(at + way * 1e-5, way)[0]
+        odd += times % 2
+    return odd > len(WAYS) / 2
 
 
 def material(name):

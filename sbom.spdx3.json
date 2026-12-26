@@ -1,0 +1,1020 @@
+{
+ "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+ "@graph": [
+  {
+   "type": "CreationInfo",
+   "@id": "_:creation",
+   "specVersion": "3.0.1",
+   "created": "2026-12-26T16:00:00Z",
+   "createdBy": [
+    "urn:character-builder:sbom:agent-authors"
+   ]
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-authors",
+   "creationInfo": "_:creation",
+   "name": "The Character Builder authors"
+  },
+  {
+   "type": "SpdxDocument",
+   "spdxId": "urn:character-builder:sbom:document",
+   "creationInfo": "_:creation",
+   "name": "character-builder: everything from outside",
+   "comment": "Edited by hand: whoever brings something in, takes it out or changes its version does it here in the same commit, moves the date above, and makes sbom-ship.spdx3.json anew with make_ship_sbom.py, a script that only the makers need. What the add-on contains hangs on the root's \"contains\"; what its user installs beside it, on \"hasPrerequisite\"; what only we use, on \"usesTool\". Left out: Windows, Python and git, which the computer has, and published studies from which only figures were read.",
+   "profileConformance": [
+    "core",
+    "software",
+    "simpleLicensing"
+   ],
+   "rootElement": [
+    "urn:character-builder:sbom:character-builder"
+   ]
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC-BY-4.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC-BY-4.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC-BY-SA-4.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC-BY-SA-4.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC0-1.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC0-1.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-GPL-3.0-or-later",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "GPL-3.0-or-later"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-MIT",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "MIT"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-LicenseRef-US-Government-Work",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "LicenseRef-US-Government-Work"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-MPL-2.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "MPL-2.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-Apache-2.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "Apache-2.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-BSD-3-Clause",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "BSD-3-Clause"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-BSD-3-Clause-AND-0BSD-AND-MIT-AND-Zlib-AND-CC0-1.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-MIT-CMU",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "MIT-CMU"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-PSF-2.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "PSF-2.0"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-the-database-center-for-life-science",
+   "creationInfo": "_:creation",
+   "name": "The Database Center for Life Science"
+  },
+  {
+   "type": "Person",
+   "spdxId": "urn:character-builder:sbom:agent-gauthier-kervyn",
+   "creationInfo": "_:creation",
+   "name": "Gauthier Kervyn"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-university-of-dundee-cahid",
+   "creationInfo": "_:creation",
+   "name": "University of Dundee, CAHID"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-makehuman-community",
+   "creationInfo": "_:creation",
+   "name": "MakeHuman Community"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-blender-foundation",
+   "creationInfo": "_:creation",
+   "name": "Blender Foundation"
+  },
+  {
+   "type": "Person",
+   "spdxId": "urn:character-builder:sbom:agent-mika-suominen",
+   "creationInfo": "_:creation",
+   "name": "Mika Suominen"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-godot-engine-contributors",
+   "creationInfo": "_:creation",
+   "name": "Godot Engine contributors"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-us-army-natick-soldier-research-development-and-engineering-center",
+   "creationInfo": "_:creation",
+   "name": "US Army Natick Soldier Research, Development and Engineering Center"
+  },
+  {
+   "type": "Person",
+   "spdxId": "urn:character-builder:sbom:agent-quaternius",
+   "creationInfo": "_:creation",
+   "name": "Quaternius"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-hynek-schlawack",
+   "creationInfo": "_:creation",
+   "name": "Hynek Schlawack"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-tin-tvrtkovi",
+   "creationInfo": "_:creation",
+   "name": "Tin Tvrtković"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-kenneth-reitz",
+   "creationInfo": "_:creation",
+   "name": "Kenneth Reitz"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-ahmed-r-tahri",
+   "creationInfo": "_:creation",
+   "name": "Ahmed R. Tahri"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-cython-contributors",
+   "creationInfo": "_:creation",
+   "name": "Cython contributors"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-kim-davies",
+   "creationInfo": "_:creation",
+   "name": "Kim Davies"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-numpy-developers",
+   "creationInfo": "_:creation",
+   "name": "NumPy Developers"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-jeffrey-a-clark-and-contributors",
+   "creationInfo": "_:creation",
+   "name": "Jeffrey A. Clark and contributors"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-python-software-foundation",
+   "creationInfo": "_:creation",
+   "name": "Python Software Foundation"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-urllib3-contributors",
+   "creationInfo": "_:creation",
+   "name": "urllib3 contributors"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-gregory-szorc",
+   "creationInfo": "_:creation",
+   "name": "Gregory Szorc"
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:character-builder",
+   "creationInfo": "_:creation",
+   "name": "character-builder",
+   "comment": "The add-on's code is GPL-3.0-or-later, the bodies in character_builder/data CC-BY-SA-4.0, and the two scripts for the game MIT."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:bodyparts3d",
+   "creationInfo": "_:creation",
+   "name": "BodyParts3D",
+   "software_primaryPurpose": "data",
+   "software_homePage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-the-database-center-for-life-science"
+   ],
+   "comment": "The anatomy that Z-Anatomy was made from; it came to us inside Z-Anatomy, which does not say which version it took. Bones and muscles only."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:z-anatomy",
+   "creationInfo": "_:creation",
+   "name": "Z-Anatomy",
+   "software_primaryPurpose": "data",
+   "software_packageVersion": "9fbdbc3",
+   "software_downloadLocation": "https://github.com/Z-Anatomy/Models-of-human-anatomy/raw/9fbdbc3ac88d0b7ae91f4eece9ed0542edbde0c5/Z-Anatomy.zip",
+   "software_packageUrl": "pkg:github/z-anatomy/models-of-human-anatomy@9fbdbc3ac88d0b7ae91f4eece9ed0542edbde0c5",
+   "software_homePage": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-gauthier-kervyn"
+   ],
+   "comment": "Reshaped and thinned out into character_builder/data. Its inner ear, ear bones, kidney and brain models are not taken. The atlas itself stays outside the repository.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:cranial-nerves",
+   "creationInfo": "_:creation",
+   "name": "Cranial Nerves and Foramina",
+   "software_primaryPurpose": "data",
+   "software_homePage": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-university-of-dundee-cahid"
+   ],
+   "comment": "Z-Anatomy names it among its sources. It may have gone into the skull, so it counts as taken."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:makehuman-base",
+   "creationInfo": "_:creation",
+   "name": "MakeHuman base mesh",
+   "software_primaryPurpose": "data",
+   "software_packageVersion": "MPFB 2.0.18",
+   "software_downloadLocation": "https://github.com/makehumancommunity/mpfb2/tree/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+   "software_homePage": "https://static.makehumancommunity.org/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-makehuman-community"
+   ],
+   "comment": "The skin's points and faces, in character_builder/data. It came with MPFB."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:blender",
+   "creationInfo": "_:creation",
+   "name": "Blender",
+   "software_primaryPurpose": "application",
+   "software_packageVersion": "5.3.1",
+   "software_downloadLocation": "https://download.blender.org/release/Blender5.3/",
+   "software_homePage": "https://www.blender.org/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-blender-foundation"
+   ],
+   "comment": "The add-on runs in it. The user installs it."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:mpfb",
+   "creationInfo": "_:creation",
+   "name": "MPFB",
+   "software_primaryPurpose": "application",
+   "software_packageVersion": "2.0.18",
+   "software_downloadLocation": "https://github.com/makehumancommunity/mpfb2/tree/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+   "software_packageUrl": "pkg:github/makehumancommunity/mpfb2@d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+   "software_homePage": "https://extensions.blender.org/add-ons/mpfb/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-makehuman-community"
+   ],
+   "comment": "The add-on calls it. The user installs it from Blender's extensions site; that archive had SHA-256 c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad on Dec 13, 2026. The tests take the tag v2.0.18, which is this commit."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:system-assets",
+   "creationInfo": "_:creation",
+   "name": "MakeHuman system assets",
+   "software_primaryPurpose": "data",
+   "software_downloadLocation": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+   "software_homePage": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-makehuman-community"
+   ],
+   "comment": "Eyes, teeth, tongue, brows, lashes and skin photographs. The user loads it into MPFB; pictures and meshes of it go into the characters they export.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "b542127a8e25547c7c29c19f2d1d2adb9a664c80396ecd694095dbc8028a0107"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:faceunits",
+   "creationInfo": "_:creation",
+   "name": "Faceunits 01",
+   "software_primaryPurpose": "data",
+   "software_downloadLocation": "https://files.makehumancommunity.org/functional/faceunits01.zip",
+   "software_homePage": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-mika-suominen"
+   ],
+   "comment": "The 52 expressions. The user loads it into MPFB.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "d113107bd7eb59f3af4df6fc0ec29bfcc593f496d0b336aec14f086a80ce7146"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:visemes",
+   "creationInfo": "_:creation",
+   "name": "Visemes 02",
+   "software_primaryPurpose": "data",
+   "software_downloadLocation": "https://files.makehumancommunity.org/functional/visemes02.zip",
+   "software_homePage": "https://static.makehumancommunity.org/assets/assetpacks.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-mika-suominen"
+   ],
+   "comment": "The 15 speech shapes. The user loads it into MPFB.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "a69ab6fb95ddd5f56f70acc7e859f5f9c6ae613c527d577ea1571eff2183d29e"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:godot",
+   "creationInfo": "_:creation",
+   "name": "Godot Engine",
+   "software_primaryPurpose": "application",
+   "software_packageVersion": "4.8",
+   "software_downloadLocation": "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip",
+   "software_packageUrl": "pkg:github/godotengine/godot@4.8-stable",
+   "software_homePage": "https://godotengine.org/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-godot-engine-contributors"
+   ],
+   "comment": "The exports are tried in it. A user who makes games has it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:ansur-ii",
+   "creationInfo": "_:creation",
+   "name": "ANSUR II",
+   "software_primaryPurpose": "data",
+   "software_homePage": "https://www.openlab.psu.edu/ansur2/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-us-army-natick-soldier-research-development-and-engineering-center"
+   ],
+   "comment": "Body measurements of soldiers, 2012, to check and set girths. No person's record is in the repository; only figures worked out from them."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:quaternius",
+   "creationInfo": "_:creation",
+   "name": "Universal Animation Library",
+   "software_primaryPurpose": "data",
+   "software_packageVersion": "Source edition",
+   "software_homePage": "https://quaternius.com/packs/universalanimationlibrary.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-quaternius"
+   ],
+   "comment": "Clips to try the exports in Godot. Neither they nor anything made from them is in the repository or the add-on."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-attrs",
+   "creationInfo": "_:creation",
+   "name": "attrs",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "26.1.0",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/attrs@26.1.0",
+   "software_homePage": "https://pypi.org/project/attrs/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-hynek-schlawack"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-bpy",
+   "creationInfo": "_:creation",
+   "name": "bpy",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "5.3.1",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/7a/ab/b8de75a117ccd13cb5affb61276cbd9bb80bc7009bec7d30ea810f2bc34e/bpy-5.3.1-cp313-cp313-manylinux_2_28_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/bpy@5.3.1",
+   "software_homePage": "https://pypi.org/project/bpy/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-blender-foundation"
+   ],
+   "comment": "Blender as a Python package. The tests run in it, on Linux.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "840909a6f9295f38a9316372300cf2c98aa27831e1a75bf9e94d41c786c01177"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-cattrs",
+   "creationInfo": "_:creation",
+   "name": "cattrs",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "26.2.1",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/e8/cf/22794a399d99480486120e26e879ef008e21f5e85274c2ed591d568bb326/cattrs-26.2.1-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/cattrs@26.2.1",
+   "software_homePage": "https://pypi.org/project/cattrs/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-tin-tvrtkovi"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "a12aaa3453dc8f633a815293179f08b7421ed18d2575c459c3c736f840beac24"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-certifi",
+   "creationInfo": "_:creation",
+   "name": "certifi",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "2026.11.20",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/certifi@2026.11.20",
+   "software_homePage": "https://pypi.org/project/certifi/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-kenneth-reitz"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-charset-normalizer",
+   "creationInfo": "_:creation",
+   "name": "charset-normalizer",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "3.5.3",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/21/59/0a22abdaa8c34c1daa886001c3f238e9b09dbaeaa75febf7f8f203520774/charset_normalizer-3.5.3-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/charset-normalizer@3.5.3",
+   "software_homePage": "https://pypi.org/project/charset-normalizer/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-ahmed-r-tahri"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "656b9744bac4493561d28b56d7d646afd7a8471254ef7004d849aa8368020037"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-cython",
+   "creationInfo": "_:creation",
+   "name": "Cython",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "3.3.2",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/04/9a/acf7ff018e5ffe9c51598909f9ce80e018cbcae265df6ae1e54a1e5c0a7f/cython-3.3.2-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/cython@3.3.2",
+   "software_homePage": "https://pypi.org/project/Cython/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-cython-contributors"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "83489ca3f20dc6a60394b9fb69342a7589dd9c9daf5c69c4160d18cd8458d77f"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-idna",
+   "creationInfo": "_:creation",
+   "name": "idna",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "3.22",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/idna@3.22",
+   "software_homePage": "https://pypi.org/project/idna/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-kim-davies"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-numpy",
+   "creationInfo": "_:creation",
+   "name": "numpy",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "2.5.5",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/40/d6/68dd5a83914bbcaf32b3165993f7955979916708cb0156d1e28231e18803/numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/numpy@2.5.5",
+   "software_homePage": "https://pypi.org/project/numpy/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-numpy-developers"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-pillow",
+   "creationInfo": "_:creation",
+   "name": "pillow",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "13.0.0",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/ef/fe/f5cdaa2d1c4086e757430f368c271a58ee29cfe7378e7ae7b9d964015c25/pillow-13.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/pillow@13.0.0",
+   "software_homePage": "https://pypi.org/project/pillow/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-jeffrey-a-clark-and-contributors"
+   ],
+   "comment": "The tests' and the release's pictures.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-requests",
+   "creationInfo": "_:creation",
+   "name": "requests",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "2.34.2",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/requests@2.34.2",
+   "software_homePage": "https://pypi.org/project/requests/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-python-software-foundation"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-typing_extensions",
+   "creationInfo": "_:creation",
+   "name": "typing_extensions",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "4.16.0",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/typing-extensions@4.16.0",
+   "software_homePage": "https://pypi.org/project/typing_extensions/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-python-software-foundation"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-urllib3",
+   "creationInfo": "_:creation",
+   "name": "urllib3",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "2.8.1",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/2a/6c/4df62db7d535c9b55abf7dfc92f86f15234eb82f7f45ce9ffc2be9f70743/urllib3-2.8.1-py3-none-any.whl",
+   "software_packageUrl": "pkg:pypi/urllib3@2.8.1",
+   "software_homePage": "https://pypi.org/project/urllib3/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-urllib3-contributors"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "12e17a1ecf5a4b92c85b50e43c624b039033bf0ffadb98f77cd8e53fa57b0435"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:pypi-zstandard",
+   "creationInfo": "_:creation",
+   "name": "zstandard",
+   "software_primaryPurpose": "library",
+   "software_packageVersion": "0.26.0",
+   "software_downloadLocation": "https://files.pythonhosted.org/packages/ed/7b/9b38d63008808d7745531bb43633f2310bcfc19c4693b57743f5461f864b/zstandard-0.26.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+   "software_packageUrl": "pkg:pypi/zstandard@0.26.0",
+   "software_homePage": "https://pypi.org/project/zstandard/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-gregory-szorc"
+   ],
+   "comment": "bpy asks for it.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "11a4300b83d33dc531e33f2680750ed336af385c0b8a28152aa8b05cdfd92e82"
+    }
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:bodyparts3d-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:bodyparts3d",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:z-anatomy-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:z-anatomy",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-SA-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:cranial-nerves-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:cranial-nerves",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:makehuman-base-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:makehuman-base",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:blender-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:blender",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-GPL-3.0-or-later"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:mpfb-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:mpfb",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-GPL-3.0-or-later"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:system-assets-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:system-assets",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:faceunits-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:faceunits",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:visemes-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:visemes",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:godot-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:godot",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:ansur-ii-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:ansur-ii",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-LicenseRef-US-Government-Work"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:quaternius-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:quaternius",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-attrs-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-attrs",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-bpy-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-bpy",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-GPL-3.0-or-later"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-cattrs-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-cattrs",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-certifi-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-certifi",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MPL-2.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-charset-normalizer-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-charset-normalizer",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-cython-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-cython",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-Apache-2.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-idna-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-idna",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-BSD-3-Clause"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-numpy-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-numpy",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-BSD-3-Clause-AND-0BSD-AND-MIT-AND-Zlib-AND-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-pillow-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-pillow",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT-CMU"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-requests-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-requests",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-Apache-2.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-typing_extensions-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-typing_extensions",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-PSF-2.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-urllib3-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-urllib3",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-MIT"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:pypi-zstandard-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:pypi-zstandard",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-BSD-3-Clause"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:contains",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:character-builder",
+   "relationshipType": "contains",
+   "to": [
+    "urn:character-builder:sbom:bodyparts3d",
+    "urn:character-builder:sbom:z-anatomy",
+    "urn:character-builder:sbom:cranial-nerves",
+    "urn:character-builder:sbom:makehuman-base"
+   ]
+  },
+  {
+   "type": "LifecycleScopedRelationship",
+   "spdxId": "urn:character-builder:sbom:needs",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:character-builder",
+   "relationshipType": "hasPrerequisite",
+   "scope": "runtime",
+   "to": [
+    "urn:character-builder:sbom:blender",
+    "urn:character-builder:sbom:mpfb",
+    "urn:character-builder:sbom:system-assets",
+    "urn:character-builder:sbom:faceunits",
+    "urn:character-builder:sbom:visemes"
+   ]
+  },
+  {
+   "type": "LifecycleScopedRelationship",
+   "spdxId": "urn:character-builder:sbom:uses",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:character-builder",
+   "relationshipType": "usesTool",
+   "scope": "development",
+   "to": [
+    "urn:character-builder:sbom:godot",
+    "urn:character-builder:sbom:ansur-ii",
+    "urn:character-builder:sbom:quaternius",
+    "urn:character-builder:sbom:pypi-attrs",
+    "urn:character-builder:sbom:pypi-bpy",
+    "urn:character-builder:sbom:pypi-cattrs",
+    "urn:character-builder:sbom:pypi-certifi",
+    "urn:character-builder:sbom:pypi-charset-normalizer",
+    "urn:character-builder:sbom:pypi-cython",
+    "urn:character-builder:sbom:pypi-idna",
+    "urn:character-builder:sbom:pypi-numpy",
+    "urn:character-builder:sbom:pypi-pillow",
+    "urn:character-builder:sbom:pypi-requests",
+    "urn:character-builder:sbom:pypi-typing_extensions",
+    "urn:character-builder:sbom:pypi-urllib3",
+    "urn:character-builder:sbom:pypi-zstandard"
+   ]
+  }
+ ]
+}

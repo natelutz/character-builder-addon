@@ -16,7 +16,7 @@ def _changed(self, context):
 
 def _region(name, what):
     lo, hi = core.LIMITS[name]
-    return FloatProperty(name=name.replace("_", " ").capitalize(), description=what, default=1.0, min=lo, max=hi, precision=2, step=1, update=_changed)
+    return FloatProperty(name=name.replace("_", " ").capitalize(), description=what + ". 1 is usual", default=1.0, min=lo, max=hi, precision=2, step=1, update=_changed)
 
 
 def _fat(name, where):
@@ -89,11 +89,12 @@ class Settings(bpy.types.PropertyGroup):
 
 class CHARACTER_BUILDER_OT_new(bpy.types.Operator):
     bl_idname, bl_label, bl_options = "character_builder.new", "New character", {"REGISTER", "UNDO"}
-    bl_description = "Builds an average adult with skeleton, face and rig. The dials change it afterwards"
+    bl_description = "Builds an average adult: skin, muscles, bones, face, and a rig, which is the set of bones you pose it by. The dials change it afterwards"
     who: EnumProperty(name="Who", items=[("man", "Man", "An average adult man"), ("woman", "Woman", "An average adult woman")])
 
     def execute(self, context):
         try:
+            character.complete(self.who)
             rig = mpfb_body.create(self.who)
         except (mpfb_body.Missing, FileNotFoundError) as e:
             self.report({"ERROR"}, str(e))
@@ -110,7 +111,7 @@ class CHARACTER_BUILDER_OT_new(bpy.types.Operator):
 
 class CHARACTER_BUILDER_OT_reset(bpy.types.Operator):
     bl_idname, bl_label, bl_options = "character_builder.reset", "Back to average", {"REGISTER", "UNDO"}
-    bl_description = "Puts every dial of this character back to the average adult"
+    bl_description = "Puts every dial of this character back to the average adult. Only the skin tone stays"
 
     def execute(self, context):
         rig = character.rig_of(context.object)
@@ -121,7 +122,7 @@ class CHARACTER_BUILDER_OT_reset(bpy.types.Operator):
 
 class CHARACTER_BUILDER_OT_apply_response(bpy.types.Operator):
     bl_idname, bl_label, bl_options = "character_builder.apply_response", "Apply response", {"REGISTER", "UNDO"}
-    bl_description = "Works out how the skin answers the pose in every frame of the scene and stores it, so that a render shows it on any computer"
+    bl_description = "Works out how the skin answers the pose in every frame of the scene and stores it, so that a render shows it on any computer. Press it again after changing the animation"
 
     def execute(self, context):
         rig, scene = character.rig_of(context.object), context.scene
@@ -153,6 +154,12 @@ class CHARACTER_BUILDER_OT_remove_response(bpy.types.Operator):
         return {"FINISHED"}
 
 
+def _reason(e):
+    """What went wrong, in one line. An operator of Blender's own, such as its glTF export, hands over its whole traceback; the last line before the place says it."""
+    lines = [n for n in str(e).split("\n") if n.strip() and not n.startswith("Location:")]
+    return lines[-1] if "Traceback" in str(e) else str(e).strip()
+
+
 class _File:
     """What the operators that write or read a file share: the file window, and one sentence when it fails."""
     filepath: StringProperty(subtype="FILE_PATH")
@@ -169,7 +176,7 @@ class _File:
         try:
             self.run(context, path)
         except (OSError, RuntimeError, ValueError, mpfb_body.Missing) as e:
-            self.report({"ERROR"}, ("%s failed%s: %s" % (self.bl_label, ", and the last good file was left alone" if self.writes else "", e)))
+            self.report({"ERROR"}, ("%s failed%s: %s" % (self.bl_label, ", and the last good file was left alone" if self.writes else "", _reason(e))))
             return {"CANCELLED"}
         self.report({"INFO"}, ("Wrote " if self.writes else "Built from ") + path)
         return {"FINISHED"}
@@ -177,9 +184,10 @@ class _File:
 
 class CHARACTER_BUILDER_OT_export_godot(_File, bpy.types.Operator):
     bl_idname, bl_label = "character_builder.export_godot", "Export to Godot"
-    bl_description = "Writes this character as one .glb with its face, its rig and its corrective shapes, and beside it the script that sets those shapes in the game"
+    bl_description = "Writes this character as one .glb, with its face, its rig and the shapes that knees, elbows, hips and shoulders take when they bend. Beside it go two scripts that set those shapes in the game. Save it inside your Godot project's folder"
     ending = ".glb"
     filter_glob: StringProperty(default="*.glb", options={"HIDDEN"})
+    check_existing: BoolProperty(default=True, options={"HIDDEN"})       # the file window warns before it writes over a file
 
     def run(self, context, path):
         godot.export(character.rig_of(context.object), path)
@@ -192,6 +200,7 @@ class CHARACTER_BUILDER_OT_export_blender(_File, bpy.types.Operator):
     bl_description = "Writes this character and its rig as one collection into a .blend of its own. Link or append that collection in any other scene"
     ending = ".blend"
     filter_glob: StringProperty(default="*.blend", options={"HIDDEN"})
+    check_existing: BoolProperty(default=True, options={"HIDDEN"})       # the file window warns before it writes over a file
 
     def run(self, context, path):
         blender_file.export(character.rig_of(context.object), path)
@@ -202,6 +211,7 @@ class CHARACTER_BUILDER_OT_save_settings(_File, bpy.types.Operator):
     bl_description = "Writes this character's dials to a small text file, from which the same character can be built again"
     ending = ".json"
     filter_glob: StringProperty(default="*.json", options={"HIDDEN"})
+    check_existing: BoolProperty(default=True, options={"HIDDEN"})
 
     def run(self, context, path):
         blender_file.save_settings(character.rig_of(context.object), path)

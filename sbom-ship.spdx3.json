@@ -1,0 +1,197 @@
+{
+ "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+ "@graph": [
+  {
+   "type": "CreationInfo",
+   "@id": "_:creation",
+   "specVersion": "3.0.1",
+   "created": "2026-12-26T16:00:00Z",
+   "createdBy": [
+    "urn:character-builder:sbom:agent-authors"
+   ]
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-authors",
+   "creationInfo": "_:creation",
+   "name": "The Character Builder authors"
+  },
+  {
+   "type": "SpdxDocument",
+   "spdxId": "urn:character-builder:sbom:ship-document",
+   "creationInfo": "_:creation",
+   "name": "character-builder: what ships",
+   "comment": "Made from sbom.spdx3.json by scripts/make_ship_sbom.py. Don't edit it.",
+   "profileConformance": [
+    "core",
+    "software",
+    "simpleLicensing"
+   ],
+   "rootElement": [
+    "urn:character-builder:sbom:character-builder"
+   ]
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC-BY-4.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC-BY-4.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC-BY-SA-4.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC-BY-SA-4.0"
+  },
+  {
+   "type": "simplelicensing_LicenseExpression",
+   "spdxId": "urn:character-builder:sbom:licence-CC0-1.0",
+   "creationInfo": "_:creation",
+   "simplelicensing_licenseExpression": "CC0-1.0"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-the-database-center-for-life-science",
+   "creationInfo": "_:creation",
+   "name": "The Database Center for Life Science"
+  },
+  {
+   "type": "Person",
+   "spdxId": "urn:character-builder:sbom:agent-gauthier-kervyn",
+   "creationInfo": "_:creation",
+   "name": "Gauthier Kervyn"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-university-of-dundee-cahid",
+   "creationInfo": "_:creation",
+   "name": "University of Dundee, CAHID"
+  },
+  {
+   "type": "Organization",
+   "spdxId": "urn:character-builder:sbom:agent-makehuman-community",
+   "creationInfo": "_:creation",
+   "name": "MakeHuman Community"
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:character-builder",
+   "creationInfo": "_:creation",
+   "name": "character-builder",
+   "comment": "The add-on's code is GPL-3.0-or-later, the bodies in character_builder/data CC-BY-SA-4.0, and the two scripts for the game MIT."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:bodyparts3d",
+   "creationInfo": "_:creation",
+   "name": "BodyParts3D",
+   "software_primaryPurpose": "data",
+   "software_homePage": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-the-database-center-for-life-science"
+   ],
+   "comment": "The anatomy that Z-Anatomy was made from; it came to us inside Z-Anatomy, which does not say which version it took. Bones and muscles only."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:z-anatomy",
+   "creationInfo": "_:creation",
+   "name": "Z-Anatomy",
+   "software_primaryPurpose": "data",
+   "software_packageVersion": "9fbdbc3",
+   "software_downloadLocation": "https://github.com/Z-Anatomy/Models-of-human-anatomy/raw/9fbdbc3ac88d0b7ae91f4eece9ed0542edbde0c5/Z-Anatomy.zip",
+   "software_packageUrl": "pkg:github/z-anatomy/models-of-human-anatomy@9fbdbc3ac88d0b7ae91f4eece9ed0542edbde0c5",
+   "software_homePage": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-gauthier-kervyn"
+   ],
+   "comment": "Reshaped and thinned out into character_builder/data. Its inner ear, ear bones, kidney and brain models are not taken. The atlas itself stays outside the repository.",
+   "verifiedUsing": [
+    {
+     "type": "Hash",
+     "algorithm": "sha256",
+     "hashValue": "e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736"
+    }
+   ]
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:cranial-nerves",
+   "creationInfo": "_:creation",
+   "name": "Cranial Nerves and Foramina",
+   "software_primaryPurpose": "data",
+   "software_homePage": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-university-of-dundee-cahid"
+   ],
+   "comment": "Z-Anatomy names it among its sources. It may have gone into the skull, so it counts as taken."
+  },
+  {
+   "type": "software_Package",
+   "spdxId": "urn:character-builder:sbom:makehuman-base",
+   "creationInfo": "_:creation",
+   "name": "MakeHuman base mesh",
+   "software_primaryPurpose": "data",
+   "software_packageVersion": "MPFB 2.0.18",
+   "software_downloadLocation": "https://github.com/makehumancommunity/mpfb2/tree/d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+   "software_homePage": "https://static.makehumancommunity.org/",
+   "originatedBy": [
+    "urn:character-builder:sbom:agent-makehuman-community"
+   ],
+   "comment": "The skin's points and faces, in character_builder/data. It came with MPFB."
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:bodyparts3d-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:bodyparts3d",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:z-anatomy-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:z-anatomy",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-SA-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:cranial-nerves-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:cranial-nerves",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC-BY-4.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:makehuman-base-licence",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:makehuman-base",
+   "relationshipType": "hasDeclaredLicense",
+   "to": [
+    "urn:character-builder:sbom:licence-CC0-1.0"
+   ]
+  },
+  {
+   "type": "Relationship",
+   "spdxId": "urn:character-builder:sbom:contains",
+   "creationInfo": "_:creation",
+   "from": "urn:character-builder:sbom:character-builder",
+   "relationshipType": "contains",
+   "to": [
+    "urn:character-builder:sbom:bodyparts3d",
+    "urn:character-builder:sbom:z-anatomy",
+    "urn:character-builder:sbom:cranial-nerves",
+    "urn:character-builder:sbom:makehuman-base"
+   ]
+  }
+ ]
+}

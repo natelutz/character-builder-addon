@@ -125,6 +125,7 @@ def _settle_in(path, bones, skeleton):
           '[resource]\nprofile = SubResource("profile")\n' + "".join('bone_map/%s = &"%s"\n' % (b, b) for b in bones))
     if os.path.exists(path + ".import"):
         return                                                  # the user may have changed it; the old settings fit the new file too
+    res, skeleton = (x.replace("\\", "\\\\").replace('"', '\\"') for x in (res, skeleton))        # a folder's name may hold a quotation mark
     still = ", ".join('&"%s"' % b for b in ("Spine", "Chest", "UpperChest", "Neck", "Head", *(s + b for s in ("Left", "Right") for b in ("Shoulder", "Foot", "Toes"))))
     write(name + ".import", '[remap]\n\nimporter="scene"\ntype="PackedScene"\n\n[params]\n\nimport_script/path="%scharacter_import.gd"\n'
           '_subresources={\n"nodes": {\n"PATH:%s/Skeleton3D": {\n"retarget/bone_map": Resource("%scharacter_bone_map.tres"),\n'
@@ -171,9 +172,10 @@ def export(rig, path):
         context.view_layer.objects.active = r
         bpy.ops.export_scene.gltf(filepath=part, export_format="GLB", use_selection=True, export_apply=False, export_morph=True, export_skins=True, export_tangents=True,
                                   export_animations=False, export_yup=True, export_copyright=credits.SHORT)
-        os.replace(part, path)
         credits.write(path)
-        _settle_in(path, [x.name for x in r.data.bones], r.name)
+        ours = {*names, "LeftEye", "RightEye", "Jaw"}               # no other bone's name goes into a file that Godot reads: whoever made the scene chose it
+        _settle_in(path, [x.name for x in r.data.bones if x.name in ours], r.name)
+        os.replace(part, path)                                  # last, so that whatever fails before leaves the last good file
     finally:
         if os.path.exists(part):
             os.remove(part)

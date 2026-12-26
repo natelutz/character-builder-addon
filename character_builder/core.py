@@ -1,6 +1,6 @@
 """One body from all its dials, with numpy alone.
 
-The muscles, the fat and the skin were solved beforehand, by scripts that are not part of the add-on, at three muscle and three fat settings and at the upper end of each
+The muscles, the fat and the skin were solved beforehand, by scripts that are not part of the add-on, at three muscle and three or four fat settings and at the upper end of each
 fat-placement dial. Here the finished bodies are blended, which takes no time, and then stretched bone by bone for height, proportions and the region dials.
 Every layer goes through the same stretch, so what lay under the skin stays under it.
 

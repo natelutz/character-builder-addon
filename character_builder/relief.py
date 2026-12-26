@@ -138,7 +138,7 @@ def keep(*_):
             continue
         skin = character.parts(rig).get("skin")
         push = skin.modifiers.get(PUSH) if skin else None
-        if push:
+        if push and not push.texture.image.library:             # of a linked character, the picture lies in its own file
             push.texture.image.pack()
         complexion.keep(rig)
 

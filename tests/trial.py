@@ -1,6 +1,8 @@
 """Tries the add-on in Blender with the real MPFB, in the background. MPFB must be switched on, so no --factory-startup:
     blender --background --python-exit-code 1 --python trial.py -- man C:\\out\\folder [C:\\godot\\project\\characters]
-Prints one line per check, FAIL where something is wrong, and renders pictures into the folder."""
+Prints one line per check, FAIL where something is wrong, and renders pictures into the folder; without pictures, in a third of the time, when NO_PICTURES is set.
+A check's name begins with the requirements it is for."""
+import json
 import math
 import os
 import sys
@@ -10,18 +12,16 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.dirname(HERE))
+sys.path[:0] = [HERE, os.path.dirname(HERE)]
 import character_builder as cb                                  # noqa: E402
+import measure                                                  # noqa: E402
 
 who, out, *rest = sys.argv[sys.argv.index("--") + 1:]
 os.makedirs(out, exist_ok=True)
 failed = []
-ARKIT = """browDownLeft browDownRight browInnerUp browOuterUpLeft browOuterUpRight cheekPuff cheekSquintLeft cheekSquintRight eyeBlinkLeft eyeBlinkRight eyeLookDownLeft
-eyeLookDownRight eyeLookInLeft eyeLookInRight eyeLookOutLeft eyeLookOutRight eyeLookUpLeft eyeLookUpRight eyeSquintLeft eyeSquintRight eyeWideLeft eyeWideRight jawForward jawLeft
-jawOpen jawRight mouthClose mouthDimpleLeft mouthDimpleRight mouthFrownLeft mouthFrownRight mouthFunnel mouthLeft mouthLowerDownLeft mouthLowerDownRight mouthPressLeft
-mouthPressRight mouthPucker mouthRight mouthRollLower mouthRollUpper mouthShrugLower mouthShrugUpper mouthSmileLeft mouthSmileRight mouthStretchLeft mouthStretchRight
-mouthUpperUpLeft mouthUpperUpRight noseSneerLeft noseSneerRight tongueOut""".split()
-SPEECH = ["viseme_" + s for s in "sil PP FF TH DD kk CH SS nn RR aa E I O U".split()]
+with open(os.path.join(HERE, "face_shapes.json"), encoding="utf-8") as f:
+    FACE_SHAPES = sum(json.load(f).values(), [])                 # 52 ARKit and 15 of Meta's for speech
+
 
 def check(what, ok, more=""):
     print("%s  %s  %s" % ("ok  " if ok else "FAIL", what, more), flush=True)
@@ -32,9 +32,9 @@ def check(what, ok, more=""):
 for o in list(bpy.data.objects):
     bpy.data.objects.remove(o)
 cb.register()
-character = cb.character
+character, core = cb.character, cb.core
 t = time.time()
-check("new " + who, bpy.ops.character_builder.new(who=who) == {"FINISHED"}, "%.1f s" % (time.time() - t))
+check("BOD-01, BOD-02  new " + who, bpy.ops.character_builder.new(who=who) == {"FINISHED"}, "%.1f s" % (time.time() - t))
 rig = character.rig_of(bpy.context.object)
 s, lib, parts = rig.character_builder, character.library(who), character.parts(rig)
 skin = parts["skin"]
@@ -54,14 +54,14 @@ def seen(o):
 off = np.abs(start * 1000 - lib.build(who=who).skin)[lib.soft[:, lib.index["head"]] < 1e-6].max()        # the head has MPFB's face on it
 check("the skin is the library's average body", off < 0.1, "%.3f mm" % off)
 face = [k.name for k in keys if not k.name.startswith("fix_") and k.name != "Basis"]
-check("face shapes: 52 ARKit and 15 speech, by name", set(face) == set(ARKIT + SPEECH), "%d, and %d corrective; odd ones %s" % (
-    len(face), sum(k.name.startswith("fix_") for k in keys), sorted(set(face) ^ set(ARKIT + SPEECH))))
+check("FAC-03, FAC-04  face shapes: 52 ARKit and 15 speech, by name", set(face) == set(FACE_SHAPES), "%d, and %d corrective; odd ones %s" % (
+    len(face), sum(k.name.startswith("fix_") for k in keys), sorted(set(face) ^ set(FACE_SHAPES))))
 check("nothing of MPFB's helpers is left", len(start) == 13380 and all([m.type for m in o.modifiers if m.show_render] == ["ARMATURE"] for o in parts.values())
       and {g.name for g in skin.vertex_groups} == set(lib.bones), "%d points" % len(start))
 check("every part has a colour", all(o.data.materials and all(o.data.materials) for o in parts.values()), str([m.name for o in parts.values() for m in o.data.materials]))
 see_through = {k for k, o in parts.items() if o.active_material.node_tree.nodes["Principled BSDF"].inputs["Alpha"].is_linked}
 check("only brows and lashes are see-through", see_through == {"eyebrows", "eyelashes"}, str(sorted(see_through)))
-check("face parts", set(parts) >= {"skin", "eyes", "teeth", "tongue", "eyebrows", "eyelashes"}, str(sorted(parts)))
+check("FAC-01, FAC-02  face parts", set(parts) >= {"skin", "eyes", "teeth", "tongue", "eyebrows", "eyelashes"}, str(sorted(parts)))
 for n in ("jawOpen", "eyeBlinkLeft", "mouthSmileLeft"):
     k = keys.get(n)
     if k is None:
@@ -87,7 +87,25 @@ for shape, part in (("eyeBlinkLeft", "eyelashes"), ("eyeLookUpLeft", "eyes"), ("
     keys[shape].value = 1
     d = np.linalg.norm(seen(parts[part]) - a, axis=1).max() * 1000
     keys[shape].value = 0
-    check("%s moves the %s" % (shape, part), d > 1, "most %.1f mm" % d)
+    check("%s%s moves the %s" % ("HAR-03  " if part in ("eyebrows", "eyelashes") else "", shape, part), d > 1, "most %.1f mm" % d)
+
+
+def beside(part):
+    """How far each point of a face part lies from the skin, in mm."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    hull = BVHTree.FromPolygons(seen(skin).tolist(), [p.vertices[:] for p in skin.data.polygons])
+    return np.array([hull.find_nearest(Vector(p))[3] for p in seen(parts[part]).tolist()]) * 1000
+
+
+rest_at, left_behind = {n: beside(n) for n in ("eyebrows", "eyelashes")}, {}
+for shape in FACE_SHAPES:
+    keys[shape].value = 1
+    for n in rest_at:
+        left_behind[n + " in " + shape] = float(np.abs(beside(n) - rest_at[n]).max())
+    keys[shape].value = 0
+most = max(left_behind, key=left_behind.get)
+check("HAR-03  brows and lashes keep to the skin in all %d shapes" % len(FACE_SHAPES), left_behind[most] < 3.5, "at most %.1f mm off, the %s" % (left_behind[most], most))
 
 
 def eyes_fit(when):
@@ -105,14 +123,26 @@ def eyes_fit(when):
     for n in ("eyeBlinkLeft", "eyeBlinkRight"):
         keys[n].value = 0
     bare = sum(lids.ray_cast(Vector(p), Vector((0, -1, 0)))[0] is None for q, e in sides for p in q if p[1] < e[1])
-    check("eyes in their sockets, " + when, off < 0.1 and bare == 0, "%.3f mm off, %d points not covered by shut lids" % (off, bare))
+    check("FAC-01, FAC-06  eyes in their sockets, " + when, off < 0.1 and bare == 0, "%.3f mm off, %d points not covered by shut lids" % (off, bare))
+
+
+def mouth_shut(when):
+    """No tooth and no part of the tongue lies outside the skin while the mouth is closed. One or two free ways out are a look between lips that only touch."""
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+    hull = BVHTree.FromPolygons(seen(skin).tolist(), [p.vertices[:] for p in skin.data.polygons])
+    ways = [Vector((x, -1, z)).normalized() for x in (-1.5, -0.7, 0, 0.7, 1.5) for z in (-0.4, 0, 0.4)] + [Vector((1, 0, 0)), Vector((-1, 0, 0))]
+    out = {part: sum(sum(hull.ray_cast(Vector(p), w)[0] is None for w in ways) > 2 for p in seen(parts[part])) for part in ("teeth", "tongue")}
+    check("FAC-02, FAC-06  teeth and tongue inside the shut mouth, " + when, not any(out.values()), str(out))
 
 
 eyes_fit("average")
+mouth_shut("average")
 for when, d in (("large head", dict(head=1.12)), ("small head", dict(head=0.9)), ("short", dict(height=1.5)), ("tall", dict(height=2.0)), ("old", dict(age=80)), ("thin", dict(fat=12)), ("fat", dict(fat=46, fat_neck=2.0))):
     for k, v in d.items():
         setattr(s, k, v)
     eyes_fit(when)
+    mouth_shut(when)
     bpy.ops.character_builder.reset()
 
 # the face goes with fat and age, and not only the neck
@@ -178,38 +208,14 @@ cam = scene()
 
 
 def picture(name, turn=0, tall=2.15, mid=0.95):
+    if os.environ.get("NO_PICTURES"):
+        return
     a = math.radians(turn)
     cam.data.ortho_scale = tall
     cam.location, cam.rotation_euler = (4 * math.sin(a), -4 * math.cos(a), mid), (math.pi / 2, 0, a)
     bpy.data.objects["Sun"].rotation_euler = (0.95, 0.0, a - 0.75)     # the light goes round with the camera, from its upper left
     bpy.context.scene.render.filepath = os.path.join(out, "%s_%s.jpg" % (who, name))
     bpy.ops.render.render(write_still=True)
-
-
-def bare(every=1):
-    """Pieces of bone and muscle that can be seen from outside through the skin: how many, and the farthest one's distance in mm. Corners and middles of triangles, from 34 sides; one to three
-    free ways are a look through a nostril."""
-    from mathutils import Vector
-    from mathutils.bvhtree import BVHTree
-    bpy.context.view_layer.update()
-    deps, points, sides = bpy.context.evaluated_depsgraph_get(), [], []
-    for part in ("skin", "eyes"):
-        e = parts[part].evaluated_get(deps).data
-        n = len(points)
-        points += [v.co[:] for v in e.vertices]
-        sides += [[n + i for i in p.vertices] for p in e.polygons]
-    hull = BVHTree.FromPolygons(points, sides)
-    ways = [Vector((x, y, z)) for x in (-1, 0, 1) for y in (-1, 0, 1) for z in (-1, 0, 1) if (x, y, z) != (0, 0, 0)]
-    ways += [Vector(v) for v in ((1, 0.4, 0.3), (0.4, -1, 0.2), (-0.4, -1, -0.2), (0.3, 0.3, 1), (0.5, -1, 0.5), (-0.5, -1, 0.6), (0, -1, 0.35), (0, -1, -0.35))]
-    found = {}
-    for part in ("bone", "muscle"):
-        e = character.parts(rig)[part].evaluated_get(deps).data
-        P = character.read(e.vertices)
-        for p in np.r_[P, [P[list(t.vertices)].mean(0) for t in e.polygons]][::every]:
-            p = Vector(p)
-            if sum(hull.ray_cast(p, w)[0] is None for w in ways) > 3:
-                found.setdefault(part, []).append(1000 * hull.find_nearest(p)[3])
-    return {k: (len(v), round(max(v), 1)) for k, v in found.items()}
 
 
 def dials(**d):
@@ -237,12 +243,12 @@ bpy.context.view_layer.objects.active = rig
 s.show_bone = s.show_muscle = True
 for name, d in (("average", {}), ("lean", dict(fat=12)), ("old and heavy", dict(age=80, fat=38)), ("lean and muscular", dict(muscle=1.5, fat=12))):
     dials(**d)
-    found = bare()
-    check("bone and muscle stay under the skin: " + name, sum(n for n, _ in found.values()) <= 2 and all(far < 0.5 for _, far in found.values()), str(found))
+    found = measure.bare(character.parts(rig))
+    check("BOD-06  bone and muscle stay under the skin: " + name, sum(n for n, _ in found.values()) <= 2 and all(far < 0.5 for _, far in found.values()), str(found))
 dials()
 bend("thigh_l", (1, 0, 0), -80)
 character.respond(rig)
-found = bare(3)
+found = measure.bare(character.parts(rig), 3)
 check("a lifted leg does not tear the muscles", all(n < 40 and far < 15 for n, far in found.values()), str(found))
 straight()
 character.respond(rig)
@@ -278,9 +284,9 @@ dials(**soft)
 bend("upperarm_l", (0, 1, 0), -95)
 bend("calf_r", (1, 0, 0), 60)
 bpy.context.scene.frame_start = bpy.context.scene.frame_end = 1
-check("apply response", bpy.ops.character_builder.apply_response() == {"FINISHED"})
+check("ANI-02  apply response", bpy.ops.character_builder.apply_response() == {"FINISHED"})
 v = {k.name: round(k.value, 2) for k in keys if k.name.startswith("fix_") and k.value > 0.01}
-check("the skin answers the pose", any("arm" in k for k in v) and any("knee" in k for k in v), str(v))
+check("ANI-02  the skin answers the pose", any("arm" in k for k in v) and any("knee" in k for k in v), str(v))
 picture("end_test", 25, 2.4, 1.0)
 bpy.ops.character_builder.remove_response()
 straight()
@@ -307,10 +313,19 @@ def played():
 
 live = played()
 bpy.ops.character_builder.apply_response()
+kept = {f.data_path.split('"')[1]: len(f.keyframe_points) for f in character.curves(skin.data.shape_keys)}
+check("ANI-06, ANI-02  every corrective shape has a key in every frame", kept == {k.name: 11 for k in keys if k.name.startswith("fix_")}, "%d shapes, %s keys" % (len(kept), sorted(set(kept.values()))))
+s.live = False                                                  # as on a computer without this add-on
 stored = played()
-check("a stored bend is the live one", np.abs(live - stored).max() < 0.01 and live.max() > 0.9, "largest difference %.4f" % np.abs(live - stored).max())
-bpy.ops.character_builder.remove_response()
+s.live = True
+check("ANI-06  a stored bend is the live one", np.abs(live - stored).max() < 0.01 and live.max() > 0.9, "largest difference %.4f" % np.abs(live - stored).max())
 sc.frame_set(1)
+keys["jawOpen"].keyframe_insert("value", frame=1)                # the user's own animation of the face
+bpy.ops.character_builder.remove_response()
+left = [f.data_path for f in character.curves(skin.data.shape_keys)]
+check("ANI-06  removing the stored response takes its keys and no others", left == ['key_blocks["jawOpen"].value'] and "character_builder_stored" not in rig and character.curves(rig), str(left))
+keys["jawOpen"].driver_remove("value")
+skin.data.shape_keys.animation_data_clear()
 rig.animation_data_clear()
 straight()
 
@@ -326,7 +341,7 @@ keys = skin.data.shape_keys.key_blocks
 off = np.abs(at(skin) - was).max() * 1000
 s.fat = 31
 s.fat = 30
-check("the same after opening again", off < 0.01 and np.abs(at(skin) - was).max() * 1000 < 0.01, "%.4f mm" % off)
+check("BOD-16  the same after opening again", off < 0.01 and np.abs(at(skin) - was).max() * 1000 < 0.01, "%.4f mm" % off)
 bpy.context.view_layer.objects.active = rig
 bpy.ops.character_builder.reset()
 
@@ -344,15 +359,11 @@ if rest:
     os.makedirs(rest[0], exist_ok=True)
     path = os.path.join(rest[0], who + ".glb")
     t = time.time()
-    check("export", bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path), "%.1f s, %.1f MB" % (time.time() - t, os.path.getsize(path) / 1e6))
-    dials(**soft)
-    path = os.path.join(rest[0], who + "_soft.glb")
-    check("export with other dials", bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path))
-    dials(age=80)
-    path = os.path.join(rest[0], who + "_old.glb")
-    check("export of the old body", bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path))
-    dials(muscle=1.5, fat=12)
-    path = os.path.join(rest[0], who + "_muscular.glb")
-    check("export of the muscular body", bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path))
+    check("GDT-05  export", bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path), "%.1f s, %.1f MB" % (time.time() - t, os.path.getsize(path) / 1e6))
+    fats = lib.at_fat * 100
+    for name, d in (("soft", soft), ("old", dict(age=80)), ("muscular", dict(muscle=1.5, fat=fats[0])), ("thin", dict(muscle=core.LIMITS["muscle"][0], fat=fats[0])), ("heavy", dict(fat=fats[-1]))):
+        dials(**d)
+        path = os.path.join(rest[0], "%s_%s.glb" % (who, name))
+        check("GDT-05  export of the %s body" % name, bpy.ops.character_builder.export_godot(filepath=path) == {"FINISHED"} and os.path.exists(path))
 print("%d checks failed %s" % (len(failed), failed))
 sys.exit(1 if failed else 0)

@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "character_builder"
-version = "1.0.0"
+version = "1.0.1"
 name = "Character Builder"
 tagline = "Adult men and women from real anatomy, for Blender and Godot"
 maintainer = "The Character Builder authors"
